@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Создать пост - TrueWaha{% endblock %}
+
+{% block content %}
+<div class="createContent">
+    <h2 style="margin-bottom: 20px; color: white;">Создать новый пост</h2>
+    
+    <div class="createPostContainer">
+        <form class="postForm" id="createPostForm" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="formGroup">
+                <label for="postTitle">Заголовок поста</label>
+                <input type="text" id="postTitle" name="title" placeholder="Введите заголовок поста" required>
+            </div>
+            
+            <div class="formGroup">
+                <label for="postType">Тип поста</label>
+                <select id="postType" name="post_type" required>
+                    <option value="">Выберите тип поста</option>
+                    <option value="review">Обзор</option>
+                    <option value="question">Вопрос</option>
+                    <option value="guide">Гайд</option>
+                </select>
+            </div>
+            
+            <div class="formGroup">
+                <label for="postContent">Текст поста</label>
+                <textarea id="postContent" name="content" placeholder="Напишите содержание поста..." required></textarea>
+            </div>
+            
+            <div class="formGroup">
+                <label>Прикрепить изображения</label>
+                <div class="imageUpload">
+                    <div class="uploadArea" onclick="document.getElementById('fileInput').click()">
+                        <p>Перетащите сюда изображения или</p>
+                        <div class="uploadButton">Выберите файлы</div>
+                    </div>
+                    <input type="file" id="fileInput" name="images" multiple accept="image/*" style="display: none;">
+                    <div class="imagePreview" id="imagePreview"></div>
+                </div>
+            </div>
+            
+            <div class="formGroup">
+                <label>Выберите фракции (опционально)</label>
+                <div class="factionSelection">
+                    <div class="icons">
+                        {% for faction in factions %}
+                            <img src="{% static 'images/' %}{{ faction.icon }}" 
+                                 alt="{{ faction.name }}" 
+                                 title="{{ faction.name }}" 
+                                 data-faction="{{ faction.name }}"
+                                 data-faction-id="{{ faction.id }}" />
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="factions" id="selectedFactionsInput" value="">
+                    <div class="selectedFactions" id="selectedFactionsContainer"></div>
+                </div>
+            </div>
+            
+            <div class="formActions">
+                <button type="button" class="cancelButton" onclick="window.location.href='{% url 'core:index' %}'">Отмена</button>
+                <button type="submit" class="submitButton">Опубликовать пост</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static "js/icons.js" %}"></script>
+{%endblock%}

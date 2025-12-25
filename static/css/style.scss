@@ -1,0 +1,1062 @@
+$cont_color: #141414;
+$text_color: rgb(143, 143, 143);
+$stat_color: gray;
+$button_color: #2e2e2e;
+
+* {
+	margin: 0;
+	padding: 0;
+	color: white;
+	font-family: 'Deledda';
+}
+body {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	background-image: url(../images/backGround.png);
+	background-size: 100%;
+	background-attachment: fixed;
+	background-position: center;
+}
+@font-face {
+	font-family: 'Deledda';
+	src: url(../fonts/Deledda.ttf);
+}
+@font-face {
+	font-family: 'Avalon';
+	src: url(../fonts/Avalon.ttf);
+}
+@font-face {
+	font-family: 'tf2';
+	src: url(../fonts/TF2.ttf);
+}
+
+header {
+	padding-left: 20px;
+	padding-right: 20px;
+	display: flex;
+	flex-direction: row;
+	height: 60px;
+	background-color: $cont_color;
+	align-items: center;
+	justify-content: space-between;
+	.logo {
+		a {
+			text-decoration: none;
+			font-size: 20px;
+		}
+	}
+	.slider {
+		overflow: hidden;
+		height: 40px;
+		width: 500px;
+		.slides {
+			display: flex;
+			transition: ease-in-out 0.5s;
+			width: 1500px;
+			.slide {
+				padding: 10px;
+				width: 500px;
+				background-color: black;
+				cursor: pointer;
+			}
+			.odin {
+				border-left: dashed 2px red;
+				background-color: rgb(31, 0, 0);
+			}
+			.dva {
+				border-left: dashed 2px rgb(255, 217, 0);
+				background-color: rgb(46, 37, 0);
+			}
+			.tri {
+				border-left: dashed 2px rgb(0, 102, 255);
+				background-color: rgb(0, 3, 46);
+			}
+		}
+	}
+}
+.containerMain {
+	margin: auto;
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	justify-content: center;
+	.leftPanel {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		width: 260px;
+		.razdels {
+			padding: 8px;
+			display: flex;
+			flex-direction: column;
+			background-color: $cont_color;
+			gap: 8px;
+		}
+		.events {
+			padding: 8px;
+			display: flex;
+			flex-direction: column;
+			background-color: $cont_color;
+			gap: 8px;
+		}
+		.razdel {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			p {
+				color: $stat_color;
+			}
+			cursor: pointer;
+		}
+	}
+	.rightPanel {
+		width: 260px;
+		display: flex;
+		flex-direction: column;
+		background-color: $cont_color;
+		gap: 20px;
+		padding: 8px;
+		height: 204px;
+		.razdel {
+			display: flex;
+			flex-direction: row;
+		}
+	}
+
+	.posts {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		width: 60%;
+		.findcreate {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			input {
+				width: 70%;
+				height: 30px;
+				background-color: $cont_color;
+				border: none;
+				font-size: 16px;
+				padding-left: 5px;
+			}
+			button {
+				width: 28%;
+				cursor: pointer;
+				color: white;
+				border: none;
+				background-color: $cont_color;
+				font-size: 16px;
+			}
+		}
+		.post {
+			display: flex;
+			flex-direction: column;
+			background-color: $cont_color;
+			padding: 14px;
+			gap: 10px;
+			.content {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				.zagolovok {
+					font-family: 'tf2';
+				}
+				.maintext {
+					color: $text_color;
+				}
+			}
+			.info {
+				display: flex;
+				flex-direction: row-reverse;
+				gap: 20px;
+				.stat {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					background: none;
+					border: none;
+					cursor: pointer;
+					img {
+						height: 30px;
+					}
+					gap: 6px;
+					p {
+						color: gray;
+					}
+				}
+			}
+		}
+	}
+}
+
+.authorInfo {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	height: 40px;
+	cursor: pointer;
+	.ava {
+		display: flex;
+		flex-direction: row;
+		gap: 5px;
+		.userAva {
+			border-radius: 100px;
+		}
+		.nameSubs {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			.name {
+				font-family: 'Deledda';
+				font-size: 20px;
+			}
+			.subs {
+				color: $stat_color;
+			}
+		}
+		img {
+			height: 40px;
+			width: 40px;
+			align-self: center;
+		}
+	}
+	.subscribe {
+		cursor: pointer;
+		height: 26px;
+		width: 26px;
+		border: none;
+		background-color: $button_color;
+		font-size: 20px;
+		transition: ease-in-out 0.4s;
+	}
+	.subscribe:hover {
+		transform: scale(1.1);
+	}
+}
+
+.userPage {
+	.profileHeader {
+		display: flex;
+		flex-direction: column;
+		background-color: $cont_color;
+		padding: 20px;
+		gap: 20px;
+
+		.profileTop {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: 20px;
+
+			.profileAvatar {
+				position: relative;
+				img {
+					width: 120px;
+					height: 120px;
+					border-radius: 50%;
+					object-fit: cover;
+				}
+
+				.onlineStatus {
+					position: absolute;
+					bottom: 8px;
+					right: 8px;
+					width: 16px;
+					height: 16px;
+					border-radius: 50%;
+					border: 2px solid $cont_color;
+
+					&.online {
+						background-color: #00ff00;
+					}
+
+					&.offline {
+						background-color: $stat_color;
+					}
+				}
+			}
+
+			.profileInfo {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				flex-grow: 1;
+
+				.profileName {
+					font-size: 28px;
+					font-weight: bold;
+				}
+
+				.profileStats {
+					display: flex;
+					flex-direction: row;
+					gap: 25px;
+
+					.statItem {
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+
+						.statNumber {
+							font-size: 20px;
+							font-weight: bold;
+						}
+
+						.statLabel {
+							color: $stat_color;
+							font-size: 14px;
+						}
+					}
+				}
+			}
+
+			.profileActions {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				min-width: 150px;
+
+				.subscribeBtn {
+					background-color: $button_color;
+					border: none;
+					color: white;
+					padding: 10px 20px;
+					cursor: pointer;
+					font-size: 16px;
+					transition: ease-in-out 0.3s;
+
+					&:hover {
+						background-color: lighten($button_color, 10%);
+						transform: scale(1.05);
+					}
+
+					&.subscribed {
+						background-color: #4caf50;
+					}
+				}
+
+				.editProfile {
+					background-color: transparent;
+					border: 1px solid $button_color;
+					color: white;
+					padding: 10px 20px;
+					cursor: pointer;
+					font-size: 16px;
+					transition: ease-in-out 0.3s;
+
+					&:hover {
+						background-color: $button_color;
+					}
+				}
+			}
+		}
+
+		.profileBio {
+			color: $text_color;
+			font-size: 16px;
+			line-height: 1.5;
+		}
+	}
+
+	.userPosts {
+		margin-top: 20px;
+
+		.postsHeader {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 15px;
+
+			h2 {
+				font-size: 22px;
+			}
+
+			.postsFilter {
+				display: flex;
+				flex-direction: row;
+				gap: 10px;
+
+				button {
+					background-color: $button_color;
+					border: none;
+					color: white;
+					padding: 8px 15px;
+					cursor: pointer;
+					font-size: 14px;
+					transition: ease-in-out 0.3s;
+
+					&:hover,
+					&.active {
+						background-color: lighten($button_color, 10%);
+					}
+				}
+			}
+		}
+
+		.postsList {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+		}
+	}
+}
+
+.auth {
+	margin: auto;
+	display: flex;
+	flex-direction: column;
+	padding-top: 10%;
+	gap: 40px;
+	.authText {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+	.authContainer {
+		width: 360px;
+		border-radius: 6px;
+		background-color: $button_color;
+		justify-self: center;
+		display: flex;
+		flex-direction: column;
+		.knopkiPerekl {
+			width: 100%;
+			display: flex;
+			flex-direction: row;
+			border-radius: 6px;
+			overflow: hidden;
+			.toLog {
+				width: 50%;
+				background-color: $cont_color;
+				border: none;
+				cursor: pointer;
+				padding: 10px 10px;
+			}
+			.toReg {
+				width: 50%;
+				background-color: $cont_color;
+				border: none;
+				cursor: pointer;
+			}
+		}
+		.turned {
+			background-color: $button_color !important;
+		}
+		.log {
+			display: flex;
+			flex-direction: column;
+			padding: 20px;
+			border: none;
+			gap: 20px;
+			input {
+				height: 32px;
+				border-radius: 6px;
+				border: none;
+				background-color: $cont_color;
+				padding-left: 6px;
+			}
+			button {
+				border: none;
+				background-color: #4e4caf;
+				cursor: pointer;
+				border-radius: 6px;
+				height: 32px;
+			}
+		}
+		.reg {
+			display: none;
+			border: none;
+			flex-direction: column;
+			padding: 20px;
+			border: none;
+			gap: 20px;
+			input {
+				height: 32px;
+				border-radius: 6px;
+				border: none;
+				background-color: $cont_color;
+				padding-left: 6px;
+			}
+			button {
+				border: none;
+				background-color: #4e4caf;
+				cursor: pointer;
+				border-radius: 6px;
+				height: 32px;
+			}
+		}
+	}
+}
+
+.createContent {
+	background-color: $cont_color;
+	padding: 20px;
+	border-radius: 8px;
+	margin: 20px auto;
+	max-width: 360px;
+
+	h2 {
+		margin-bottom: 20px;
+		color: white;
+	}
+
+	.createPostContainer {
+		margin: 20px auto;
+		max-width: 800px;
+		padding: 20px;
+		background-color: $cont_color;
+		border-radius: 8px;
+
+		.postForm {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+
+			.formGroup {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+
+				label {
+					color: $text_color;
+					font-size: 16px;
+				}
+
+				input[type='text'],
+				select,
+				textarea {
+					padding: 12px;
+					background-color: $button_color;
+					border: none;
+					border-radius: 4px;
+					color: white;
+					font-size: 16px;
+					font-family: 'Deledda';
+				}
+
+				textarea {
+					min-height: 200px;
+					resize: vertical;
+				}
+
+				.imageUpload {
+					display: flex;
+					flex-direction: column;
+					gap: 10px;
+
+					.uploadArea {
+						border: 2px dashed $button_color;
+						border-radius: 4px;
+						padding: 30px;
+						text-align: center;
+						cursor: pointer;
+						transition: border-color 0.3s;
+
+						&:hover {
+							border-color: #4e4caf;
+						}
+
+						p {
+							color: $stat_color;
+							margin: 10px 0;
+						}
+					}
+
+					.uploadButton {
+						display: inline-block;
+						padding: 10px 20px;
+						background-color: $button_color;
+						color: white;
+						border-radius: 4px;
+						cursor: pointer;
+						transition: background-color 0.3s;
+
+						&:hover {
+							background-color: #4e4caf;
+						}
+					}
+
+					#fileInput {
+						display: none;
+					}
+
+					.imagePreview {
+						display: flex;
+						flex-wrap: wrap;
+						gap: 10px;
+						margin-top: 10px;
+
+						.previewItem {
+							position: relative;
+							width: 100px;
+							height: 100px;
+
+							img {
+								width: 100%;
+								height: 100%;
+								object-fit: cover;
+								border-radius: 4px;
+							}
+
+							.removeImage {
+								position: absolute;
+								top: 5px;
+								right: 5px;
+								background-color: rgba(0, 0, 0, 0.7);
+								color: white;
+								border: none;
+								border-radius: 50%;
+								width: 20px;
+								height: 20px;
+								cursor: pointer;
+								font-size: 12px;
+							}
+						}
+					}
+				}
+
+				.factionSelection {
+					margin-top: 10px;
+
+					.icons {
+						display: grid;
+						grid-template-columns: repeat(6, 1fr);
+						gap: 10px;
+
+						img {
+							height: 26px;
+							width: 26px;
+							cursor: pointer;
+							transition: transform 0.2s, background-color 0.2s;
+							border-radius: 4px;
+							padding: 5px;
+
+							&:hover {
+								transform: scale(1.1);
+								background-color: #043252;
+							}
+
+							&.iconActive {
+								background-color: #0060a0 !important;
+								transform: scale(1.1);
+							}
+						}
+					}
+
+					.selectedFactions {
+						display: flex;
+						flex-wrap: wrap;
+						width: 100%;
+						gap: 5px;
+						margin-top: 10px;
+
+						.selectedFaction {
+							background-color: #0060a0;
+							padding: 5px 10px;
+							border-radius: 4px;
+							font-size: 14px;
+							display: flex;
+							align-items: center;
+							gap: 5px;
+
+							.removeFaction {
+								background: none;
+								border: none;
+								color: white;
+								cursor: pointer;
+								font-size: 12px;
+							}
+						}
+					}
+				}
+			}
+
+			.formActions {
+				display: flex;
+				justify-content: flex-end;
+				gap: 15px;
+				margin-top: 20px;
+
+				.submitButton,
+				.cancelButton {
+					padding: 12px 30px;
+					border: none;
+					border-radius: 4px;
+					cursor: pointer;
+					font-size: 16px;
+					font-family: 'Deledda';
+					transition: transform 0.3s, background-color 0.3s;
+				}
+
+				.submitButton {
+					background-color: #4e4caf;
+					color: white;
+
+					&:hover {
+						background-color: #3e3c9f;
+						transform: scale(1.05);
+					}
+				}
+
+				.cancelButton {
+					background-color: $button_color;
+					color: white;
+
+					&:hover {
+						background-color: lighten($button_color, 10%);
+						transform: scale(1.05);
+					}
+				}
+			}
+		}
+	}
+}
+.error-message {
+	color: red;
+	font-size: 12px;
+	margin-top: 5px;
+	margin-bottom: 10px;
+}
+
+input.error {
+	border-color: red !important;
+}
+.post-images {
+	img {
+		max-height: 120px;
+	}
+}
+.comment {
+	background-color: #2e2e2e;
+	border-radius: 8px;
+	padding: 12px;
+	margin-bottom: 10px;
+
+	.comment-author {
+		display: flex;
+		align-items: center;
+		margin-bottom: 8px;
+		gap: 10px;
+
+		.comment-author-info {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+
+			.comment-author-name {
+				font-weight: bold;
+				font-size: 14px;
+			}
+
+			.comment-author-subs {
+				color: gray;
+				font-size: 12px;
+			}
+		}
+
+		.comment-time {
+			color: gray;
+			font-size: 12px;
+		}
+	}
+
+	.comment-content {
+		color: #d0d0d0;
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	.delete-comment {
+		margin-top: 8px;
+		font-size: 12px;
+		opacity: 0.7;
+
+		&:hover {
+			opacity: 1;
+		}
+	}
+}
+
+.comments-section {
+	transition: all 0.3s ease;
+
+	.comment-form {
+		textarea {
+			font-family: 'Deledda', sans-serif;
+			font-size: 14px;
+
+			&:focus {
+				outline: none;
+				border: 1px solid #4e4caf;
+			}
+		}
+	}
+}
+.formGroup {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	textArea {
+		width: 100%;
+		background-color: black;
+	}
+}
+.formActions {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	margin-top: 10px;
+	button {
+		background-color: $button_color;
+		padding: 4px;
+		border: none;
+		cursor: pointer;
+	}
+}
+.passwordError {
+	display: none;
+	color: red;
+}
+.emailError {
+	display: none;
+	color: red;
+}
+@media (max-width: 375px) {
+	body {
+		background-size: auto;
+		padding: 0;
+	}
+
+	header {
+		padding: 0 10px;
+		height: auto;
+		flex-direction: column;
+		gap: 10px;
+		padding: 10px;
+
+		.slider {
+			display: none;
+		}
+
+		.logo {
+			width: 100%;
+			text-align: center;
+
+			a {
+				font-size: 24px;
+			}
+		}
+
+		.userProfile {
+			width: 100%;
+			text-align: center;
+
+			div {
+				justify-content: center;
+				flex-wrap: wrap;
+			}
+		}
+	}
+
+	.containerMain {
+		flex-direction: column;
+		width: 100%;
+		padding: 0;
+
+		.leftPanel,
+		.rightPanel {
+			width: 100%;
+			height: auto;
+			padding: 10px;
+		}
+
+		.posts {
+			width: 100%;
+			padding: 10px;
+
+			.findcreate {
+				flex-direction: column;
+				gap: 10px;
+
+				input,
+				button {
+					width: 100%;
+				}
+
+				button {
+					height: 40px;
+				}
+			}
+
+			.post {
+				padding: 10px;
+
+				.authorInfo {
+					flex-direction: column;
+					align-items: flex-start;
+					height: auto;
+					gap: 10px;
+
+					.ava {
+						width: 100%;
+					}
+
+					.subscribe {
+						align-self: flex-start;
+					}
+				}
+
+				.content {
+					.post-images {
+						overflow-x: auto;
+						display: flex;
+
+						img {
+							max-width: 150px;
+							max-height: 100px;
+						}
+					}
+				}
+
+				.info {
+					flex-direction: row;
+					justify-content: flex-start;
+				}
+			}
+		}
+	}
+
+	.userPage {
+		.profileHeader {
+			padding: 15px;
+
+			.profileTop {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 15px;
+
+				.profileAvatar {
+					align-self: center;
+				}
+
+				.profileInfo {
+					width: 100%;
+
+					.profileStats {
+						flex-wrap: wrap;
+						gap: 15px;
+
+						.statItem {
+							min-width: 45%;
+						}
+					}
+				}
+
+				.profileActions {
+					width: 100%;
+
+					button {
+						width: 100%;
+					}
+				}
+			}
+		}
+
+		.userPosts {
+			.postsHeader {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 10px;
+
+				.postsFilter {
+					flex-wrap: wrap;
+					width: 100%;
+
+					button {
+						flex: 1;
+						min-width: 100px;
+					}
+				}
+			}
+		}
+	}
+
+	.createContent {
+		width: 100%;
+		max-width: 100%;
+		margin: 10px 0;
+		padding: 15px;
+
+		.postForm {
+			.formGroup {
+				.factionSelection {
+					.icons {
+						grid-template-columns: repeat(4, 1fr);
+					}
+				}
+			}
+		}
+	}
+
+	.auth {
+		padding-top: 20px;
+
+		.authContainer {
+			width: 100%;
+		}
+	}
+
+	.comments-section {
+		.comment-form {
+			div {
+				flex-direction: column;
+
+				textarea {
+					width: 100%;
+					margin-bottom: 10px;
+				}
+
+				button {
+					width: 100%;
+				}
+			}
+		}
+	}
+	.containerMain {
+		flex-direction: column;
+
+		&:not(.userPage) {
+			.leftPanel {
+				order: 1;
+			}
+			.rightPanel {
+				order: 2;
+				margin-bottom: 20px;
+			}
+			.posts {
+				order: 3;
+			}
+		}
+
+		&.userPage {
+			.leftPanel {
+				order: 1;
+			}
+			.rightPanel {
+				order: 2;
+				margin-bottom: 20px;
+			}
+			.posts {
+				order: 3;
+			}
+		}
+	}
+
+	.userPage .rightPanel {
+		margin-bottom: 0;
+	}
+}

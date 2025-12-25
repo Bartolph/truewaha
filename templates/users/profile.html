@@ -1,0 +1,285 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Профиль {{ profile_user.username }} -
+TrueWaha{% endblock %} {% block content %}
+<div class="containerMain userPage">
+	<section class="leftPanel">
+		<div class="razdels">
+			<h3>Разделы</h3>
+			<div class="razdel">
+				<p>Фракции</p>
+				<p>4</p>
+			</div>
+			<div class="razdel">
+				<p>Тактики/Билды</p>
+				<p>2</p>
+			</div>
+			<div class="razdel">
+				<p>Галерея</p>
+				<p>0</p>
+			</div>
+			<div class="razdel">
+				<p>Оффтоп</p>
+				<p>7</p>
+			</div>
+		</div>
+		<div class="events">
+			<h3>Ближайшие события</h3>
+			<div class="razdel">
+				<p>Турнир</p>
+				<p>28.12</p>
+			</div>
+			<div class="razdel">
+				<p>Стрим</p>
+				<p>08.01</p>
+			</div>
+			<div class="razdel">
+				<p>Турнир</p>
+				<p>11.01</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="posts">
+		<div class="profileHeader">
+			<div class="profileTop">
+				<div class="profileAvatar">
+					<img src="{{ profile_user.profile.avatar.url }}" alt="Аватар пользователя" />
+					<div
+						class="onlineStatus {% if profile_user.profile.is_online %}online{% else %}offline{% endif %}"
+					></div>
+				</div>
+
+				<div class="profileInfo">
+					<h1 class="profileName">{{ profile_user.username }}</h1>
+
+					<div class="profileStats">
+						<div class="statItem">
+							<span class="statNumber">{{ profile_user.profile.subscribers_count }}</span>
+							<span class="statLabel">Подписчики</span>
+						</div>
+						<div class="statItem">
+							<span class="statNumber">{{ profile_user.profile.subscriptions_count }}</span>
+							<span class="statLabel">Подписки</span>
+						</div>
+						<div class="statItem">
+							<span class="statNumber">{{ profile_user.profile.posts_count }}</span>
+							<span class="statLabel">Посты</span>
+						</div>
+						<div class="statItem">
+							<span class="statNumber">{{ profile_user.profile.likes_count }}</span>
+							<span class="statLabel">Лайки</span>
+						</div>
+					</div>
+
+					<p class="profileBio">
+        {% if profile_user.profile.bio %}
+            {{ profile_user.profile.bio }}
+        {% else %}
+            Пользователь еще не добавил описание
+        {% endif %}
+</p>
+				</div>
+
+				<div class="profileActions">
+					{% if is_owner %}
+					<button
+						class="editProfile"
+						onclick="window.location.href='{% url 'users:edit_profile' username=user.username %}'"
+					>
+						Редактировать
+					</button>
+					{% else %}
+					<button
+						class="subscribeBtn {% if is_subscribed %}subscribed{% endif %}"
+						onclick="toggleSubscription({{ profile_user.id }})"
+						id="subscribeBtn"
+					>
+						{% if is_subscribed %}✓ Подписан{% else %}Подписаться{% endif %}
+					</button>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+
+		<div class="userPosts">
+			<div class="postsHeader">
+				<h2>Последние посты</h2>
+				<div class="postsFilter">
+					<button class="active">Все посты</button>
+					<button>Популярные</button>
+					<button>Только стратегии</button>
+				</div>
+			</div>
+
+			<div class="postsList">
+				{% for post in posts %}
+				<div class="post">
+					<div class="authorInfo">
+						<div class="ava">
+							<img class="userAva" src="{{ post.author.profile.avatar.url }}" alt="" />
+							<div class="nameSubs">
+								<p class="name">{{ post.author.username }}</p>
+								<p class="subs">Опубликовано {{ post.created_at|timesince }} назад</p>
+							</div>
+						</div>
+						{% if not is_owner and user.is_authenticated %}
+						<button class="subscribe subscribe-btn" data-user-id="{{ post.author.id }}">
+							{% if user in post.author.subscribers.all %}✓{% else %}+{% endif %}
+						</button>
+						{% endif %}
+					</div>
+					<div class="content">
+						<h2 class="zagolovok">{{ post.title }}</h2>
+						<p class="maintext">{{ post.content|truncatechars:300 }}</p>
+
+						{% if post.images.all %}
+						<div class="post-images">
+							{% for image in post.images.all|slice:":3" %}
+							<img src="{{ image.image.url }}" alt="" style="max-width: 200px; margin: 5px" />
+							{% endfor %}
+						</div>
+						{% endif %} {% if post.factions.all %}
+						<div class="tags">
+							{% for faction in post.factions.all %}
+							<span class="tag" style="color: #4caf50; font-size: 14px">#{{ faction.name }}</span>
+							{% endfor %}
+						</div>
+						{% endif %}
+					</div>
+					<div class="info">
+						{% if user.is_authenticated %}
+						<button class="stat like-btn" data-post-id="{{ post.id }}">
+							<img src="{% static 'images/Likes.svg' %}" alt="" />
+							<p>{{ post.likes_count }}</p>
+						</button>
+						{% else %}
+						<button class="stat" onclick="window.location.href='{% url 'users:auth' %}'">
+							<img src="{% static 'images/Likes.svg' %}" alt="" />
+							<p>{{ post.likes_count }}</p>
+						</button>
+						{% endif %}
+						<button class="stat toggle-comments-btn" data-post-id="{{ post.id }}">
+							<img src="{% static 'images/Comments.svg' %}" alt="" />
+							<p>{{ post.comments_count }}</p>
+						</button>
+
+						{% if is_owner %}
+						<form
+							method="POST"
+							action="{% url 'posts:delete_post' post.id %}"
+							style="margin-left: auto"
+						>
+							{% csrf_token %}
+							<button
+								type="submit"
+								class="stat"
+								style="color: #ff4444"
+							>
+								Удалить
+							</button>
+						</form>
+						{% endif %}
+					</div>
+					<div class="comments-section" id="comments-section-{{ post.id }}" style=" display: none; margin-top: 15px; border-top: 1px solid #2e2e2e; padding-top: 15px;">
+						<div class="comments-list" id="comments-list-{{ post.id }}"></div>
+						{% if user.is_authenticated %}
+						<div class="add-comment-form" style="margin-top: 15px">
+							<form class="comment-form" data-post-id="{{ post.id }}">
+								{% csrf_token %}
+								<div style="display: flex; gap: 10px">
+									<textarea name="content" placeholder="Написать комментарий..." style=" flex: 1; background: #2e2e2e; border: none; color: white; padding: 10px; border-radius: 4px; resize: vertical; min-height: 50px;"
+									></textarea>
+									<button type="submit" style=" background: #4e4caf; border: none; color: white; padding: 0 20px; border-radius: 4px; cursor: pointer;">
+										Отправить
+									</button>
+								</div>
+							</form>
+						</div>
+						{% else %}
+						<div style="text-align: center; padding: 20px; color: gray">
+							<a href="{% url 'users:auth' %}" style="color: #4e4caf">Войдите</a>, чтобы оставить
+							комментарий
+						</div>
+						{% endif %}
+					</div>
+				</div>
+				{% empty %}
+				<div class="post">
+					<p class="maintext">У пользователя еще нет постов.</p>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
+
+	<section class="rightPanel">
+		<h3>Подписан на</h3>
+		{% for subscription in profile_user.subscriptions.all|slice:":2" %}
+		<div class="authorInfo">
+			<div class="ava">
+				<img class="userAva" src="{{ subscription.target.profile.avatar.url }}" alt="" />
+				<div class="nameSubs">
+					<p class="name">{{ subscription.target.username }}</p>
+					<p class="subs">{{ subscription.target.profile.subscribers_count }} подписчиков</p>
+				</div>
+			</div>
+			{% if user.is_authenticated and user != subscription.target %}
+			<button class="subscribe subscribe-btn" data-user-id="{{ subscription.target.id }}">
+				{% if user in subscription.target.subscribers.all %}✓{% else %}+{% endif %}
+			</button>
+			{% endif %}
+		</div>
+		{% empty %}
+		<p style="color: gray">Пользователь ни на кого не подписан</p>
+		{% endfor %}
+	</section>
+</div>
+{% endblock %} {% block extra_js %}
+<script>
+	document.querySelectorAll('.like-btn').forEach(button => {
+		button.addEventListener('click', function () {
+			const postId = this.getAttribute('data-post-id')
+
+			fetch(`/posts/like/${postId}/`, {
+				method: 'POST',
+				headers: {
+					'X-CSRFToken': '{{ csrf_token }}',
+					'Content-Type': 'application/json',
+				},
+			})
+				.then(response => response.json())
+				.then(data => {
+					const likesCount = this.querySelector('p')
+					likesCount.textContent = data.likes_count
+
+					if (data.liked) {
+						this.classList.add('liked')
+					} else {
+						this.classList.remove('liked')
+					}
+				})
+		})
+	})
+	document.querySelectorAll('.subscribe-btn').forEach(button => {
+		button.addEventListener('click', function () {
+			const userId = this.getAttribute('data-user-id')
+
+			fetch(`/users/subscribe/${userId}/`, {
+				method: 'POST',
+				headers: {
+					'X-CSRFToken': '{{ csrf_token }}',
+					'Content-Type': 'application/json',
+				},
+			})
+				.then(response => response.json())
+				.then(data => {
+					if (data.is_subscribed) {
+						this.textContent = '✓'
+					} else {
+						this.textContent = '+'
+					}
+				})
+		})
+	})
+</script>
+<script src="{% static "js/comments.js" %}"></script>
+{% endblock %}

@@ -1,0 +1,186 @@
+[
+	{
+		"model": "posts.faction",
+		"pk": 1,
+		"fields": {
+			"name": "Норска",
+			"icon": "norsc.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 2,
+		"fields": {
+			"name": "Нургл",
+			"icon": "nr.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 3,
+		"fields": {
+			"name": "Тзинч",
+			"icon": "tz.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 4,
+		"fields": {
+			"name": "Кхорн",
+			"icon": "kh.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 5,
+		"fields": {
+			"name": "Слаанеш",
+			"icon": "sl.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 6,
+		"fields": {
+			"name": "Дворфы",
+			"icon": "dwarf.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 7,
+		"fields": {
+			"name": "Катай",
+			"icon": "cathay.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 8,
+		"fields": {
+			"name": "Дворфы хаоса",
+			"icon": "cdwarf.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 9,
+		"fields": {
+			"name": "Воины Хаоса",
+			"icon": "chaos.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 10,
+		"fields": {
+			"name": "Лесные Эльфы",
+			"icon": "welf.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 11,
+		"fields": {
+			"name": "Скавены",
+			"icon": "skavenIcon.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 12,
+		"fields": {
+			"name": "Вампиры",
+			"icon": "vampires.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 13,
+		"fields": {
+			"name": "Берег вампиров",
+			"icon": "zomPirate.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 14,
+		"fields": {
+			"name": "Ящеролюди",
+			"icon": "lizIcon.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 15,
+		"fields": {
+			"name": "Цари гробниц",
+			"icon": "tkings.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 16,
+		"fields": {
+			"name": "Империя",
+			"icon": "empire.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 17,
+		"fields": {
+			"name": "Бретония",
+			"icon": "bret.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 18,
+		"fields": {
+			"name": "Огры",
+			"icon": "ogre.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 19,
+		"fields": {
+			"name": "Зеленокожие",
+			"icon": "orkz.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 20,
+		"fields": {
+			"name": "Кислев",
+			"icon": "kislev.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 21,
+		"fields": {
+			"name": "Высшие Эльфы",
+			"icon": "helf.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 22,
+		"fields": {
+			"name": "Темные Эльфы",
+			"icon": "derf.png"
+		}
+	},
+	{
+		"model": "posts.faction",
+		"pk": 23,
+		"fields": {
+			"name": "Зверолюди",
+			"icon": "beast.png"
+		}
+	}
+]

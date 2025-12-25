@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход - TrueWaha{% endblock %}
+
+{% block content %}
+<div class="auth">
+    <div class="authText">
+        <h1>TrueWaha</h1>
+        <p>Сообщество Total War: Warhammer III</p>
+    </div>
+    <div class="authContainer">
+        <div class="knopkiPerekl">
+            <button class="toLog {% if not show_register %}turned{% endif %}" id="loginTab">Вход</button>
+            <button class="toReg {% if show_register %}turned{% endif %}" id="registerTab">Регистрация</button>
+        </div>
+        
+        <form method="POST" action="{% url 'users:auth' %}" 
+              class="log {% if show_register %}{% else %}active-form{% endif %}" 
+              id="loginForm" 
+              {% if show_register %}style="display: none;"{% endif %}>
+            {% csrf_token %}
+            <input type="hidden" name="login" value="1">
+            <input type="text" name="username" placeholder="логин" required>
+            <input type="password" name="password" placeholder="пароль" required>
+            {% if error and not show_register %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+            <button type="submit" class="logIn">Войти</button>
+        </form>
+        
+        <form method="POST" action="{% url 'users:auth' %}" 
+              class="reg {% if show_register %}active-form{% endif %}" 
+              id="registerForm" 
+              {% if not show_register %}style="display: none;"{% endif %}>
+            {% csrf_token %}
+            <input type="hidden" name="register" value="1">
+            
+            <input type="text" name="username" placeholder="логин" required value="{% if form.username.value %}{{ form.username.value }}{% endif %}">
+            
+            <input type="email" name="email" placeholder="email" required value="{% if form.email.value %}{{ form.email.value }}{% endif %}">
+            <p class="emailError">email должен содержать символы @ и .</p>
+            
+            <input type="password" name="password1" placeholder="пароль, не менее 8 символов" required>
+            <p class="passwordError">Пароль должен быть не мене 8 символов</p>
+            
+            <button type="submit" class="logIn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/regturn.js' %}"></script>
+{%endblock%}

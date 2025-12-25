@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{% block title %}TrueWaha{% endblock %}</title>
+		{% load static %}
+		<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+		{% block extra_css %}{% endblock %}
+	</head>
+	<body>
+		<header>
+			<div class="logo"><a href="{% url 'core:index' %}">TrueWaha</a></div>
+			<div class="slider">
+				<div class="slides">
+					<div class="slide odin">
+						<p>⚔️ Турнир: Битва за крайний Север!</p>
+					</div>
+					<div class="slide dva">
+						<p>📢 Голосование: Лучший лорд TWW3</p>
+					</div>
+					<div class="slide tri">
+						<p>📆 Итоги 2025 года</p>
+					</div>
+				</div>
+			</div>
+			<div class="userProfile">
+				{% if user.is_authenticated %}
+				<div style="display: flex; align-items: center; gap: 20px">
+					<a
+						href="{% url 'users:profile' username=user.username %}"
+						style="color: white; text-decoration: none"
+					>
+						👤 {{ user.username }}
+					</a>
+					<form action="{% url 'users:logout' %}" method="post" style="margin: 0">
+						{% csrf_token %}
+						<button
+							type="submit"
+							style="
+								background: #2e2e2e;
+								color: white;
+								border: 1px solid #4e4caf;
+								padding: 5px 10px;
+								border-radius: 4px;
+								cursor: pointer;
+								font-family: 'Deledda';
+							"
+						>
+							Выйти
+						</button>
+					</form>
+				</div>
+				{% else %}
+				<a href="{% url 'users:auth' %}" style="color: white; text-decoration: none">Войти</a>
+				{% endif %}
+			</div>
+		</header>
+
+		{% block content %}{% endblock %} {% block extra_js %}
+		<script src="{% static 'js/slider.js' %}"></script>
+		<script src="{% static 'js/comments.js' %}"></script>
+		{% endblock %}
+	</body>
+</html>

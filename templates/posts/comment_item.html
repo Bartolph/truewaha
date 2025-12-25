@@ -1,0 +1,20 @@
+<div class="comment" data-comment-id="{{ comment.id }}">
+    <div class="comment-author">
+        <img src="{{ comment.avatar_url }}" alt="{{ comment.user.username }}" 
+             class="comment-avatar" style="width: 32px; height: 32px; border-radius: 50%;">
+        <div class="comment-author-info">
+            <span class="comment-author-name">{{ comment.user.username }}</span>
+            <span class="comment-author-subs">{{ comment.subscribers_count }} подписчиков</span>
+        </div>
+        <span class="comment-time">{{ comment.time_ago }}</span>
+    </div>
+    <div class="comment-content">
+        {{ comment.content }}
+    </div>
+    {% if user.is_authenticated and user == comment.user %}
+        <button class="delete-comment" onclick="deleteComment({{ comment.id }})" 
+                style="background: none; border: none; color: #ff4444; cursor: pointer; font-size: 12px;">
+            Удалить
+        </button>
+    {% endif %}
+</div>
